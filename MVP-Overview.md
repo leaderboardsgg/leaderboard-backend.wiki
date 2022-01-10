@@ -151,3 +151,14 @@ A user who moderates a leaderboard can delete a variable by specifying a variabl
 |--|--|--|
 | Name | string
 
+A variable value belongs to a variable.
+
+## Interactions
+
+A user who moderates a leaderboard can create a new variable value by specifying a name and a variable ID, provided the variable specified belongs to one or more categories belonging to a leaderboard that the user moderates.
+
+An API client can get a variable value's name by providing an ID.
+
+A user who moderates a leaderboard can edit a variable value's name by providing an ID and the new name.
+
+A user who moderates a leaderboard can delete a variable value by providing an ID, and optionally a different variable value ID belonging to the same variable that will be assigned to any runs that were assigned the first variable value specified, provided that the variable that the first variable value specified belongs to one or more categories belonging to a leaderboard that the user moderates. If the variable that the variable value specified belongs to is marked as required on one or more categories and simultaneously there are one or more runs that have been assigned the variable value specified, the user must provide an alternative variable value for those runs.
