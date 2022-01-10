@@ -60,9 +60,9 @@ A site admin can remove a user as a moderator of a leaderboard by providing a le
 A leaderboard ID of null indicates a site-wide ban.
 Many users can be banned from many leaderboards.
 ## Interactions
-A site admin can ban a user by providing a user ID and a reason. Doing so removes the banned user as a mod from any and all leaderboards they may moderate and rejects any and all runs that the banned user has participated in. Site admins can only give site-wide bans. 
+A site admin can ban a user by providing a user ID and a reason. Doing so removes the banned user as a mod from any and all leaderboards they may moderate and rejects any and all runs that the banned user has participated in. Site admins can only give site-wide bans. Site admins cannot ban site admins.
 
-A user who moderates a leaderboard can ban a user from that leaderboard by providing a user ID, a leaderboard ID, and a reason. Doing so rejects any and all runs belonging to said leaderboard that the banned user has participated in. Moderators who are not admins cannot give site-wide bans. Moderators cannot ban other moderators.
+A user who moderates a leaderboard can ban a user from that leaderboard by providing a user ID, a leaderboard ID, and a reason. Doing so rejects any and all runs belonging to said leaderboard that the banned user has participated in. Moderators who are not admins cannot give site-wide bans. Moderators cannot ban moderators. Moderators cannot ban admins.
 
 An API client can get a list of all bans, optionally filtered by either leaderboard ID or user ID.
 
@@ -91,9 +91,7 @@ An API client can retrieve all of a category's variables by category ID.
 
 A user who moderates a leaderboard can edit the name, slug, rules, or number of players for any category belonging to that leaderboard by providing a category ID and the info to be updated.
 
-A user who moderates a leaderboard can assign a variable to a category on that leaderboard by providing a category ID, a variable ID, a bool represeting whether the variable is required for every run, and a bool that determines whether runs that have different values for said variable will be directly comparable to each other (true: yes, false: no).
-
-A user who moderates a leaderboard can delete a category belonging to that leaderboard. Doing so deletes every run in that category.
+A user who moderates a leaderboard can delete a category belonging to that leaderboard. Doing so deletes every run in that category, and any variables that are assigned only to that category.
 
 # Run
 | Field | Type | Info |
@@ -106,7 +104,7 @@ A user who moderates a leaderboard can delete a category belonging to that leade
 | Category | category id
 A run belongs to one category.
 ## Interactions
-A user can create a run by providing a date played, the length of the run in real time, a category, and optionally the length of the run in game time and/or realtime minus loads. A user must also provide a partiticipation for their run (see below) and list any other users (by ID) involved in the run, who will be prompted to provide participations of their own. If there is already a run with the same or lower time with the same variables, runners, and category, then neither the run or the corresponding participation will be created. The number of runners listed, including the user who is submitting, must be within the players range specified by the category the run is being submitted it. If the category specified has any required variables, the corresponding run variables must be present.
+A user can create a run by providing a date played, the length of the run in real time, a category, and optionally the length of the run in game time and/or realtime minus loads. A user must also provide a participation for their run (see below) and list any other users (by ID) involved in the run, who will be prompted to provide participations of their own. If there is already a run with the same or lower time with the same variables, runners, and category, then neither the run or the corresponding participation will be created. The number of runners listed, including the user who is submitting, must be within the players range specified by the category the run is being submitted it. If the category specified has any required variables, the corresponding run variables must be present.
 
 An API client can retrieve a run by ID.
 
@@ -134,4 +132,4 @@ A user who moderates a leaderboard can assign an existing variable to a set of c
 
 A user who moderates a leaderboard can unassign a variable from a category by specifying a variable ID and one or more category IDs corresponding to categories which the variable specified has been assigned to. Doing so will unassign variable values from every run in the specified category or categories. If the variable specified is no longer assigned to any categories as a result of this operation, the variable is deleted along with its variable values.
 
-A user who moderates a leaderboard can delete a variable by specifying a variable ID provided the category or categories that the variable is assigned all to belong to said leaderboard. Doing so will delete the corresponding variable values and any run variables corresponding to the deleted variable values. This operation is equivalent to unassigning the variable from every category that it is currently assigned to.
+A user who moderates a leaderboard can delete a variable by specifying a variable ID, provided the category or categories that the variable is assigned all to belong to said leaderboard. Doing so will delete the corresponding variable values and any run variables corresponding to the deleted variable values. This operation is equivalent to unassigning the variable from every category that it is currently assigned to.
