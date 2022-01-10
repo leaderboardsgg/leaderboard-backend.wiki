@@ -57,6 +57,7 @@ A site admin can remove a user as a moderator of a leaderboard by providing a le
 | BanningUser | user id
 | BannedUser | user id
 | Leaderboard | leaderboard id | can be null
+
 A leaderboard ID of null indicates a site-wide ban.
 Many users can be banned from many leaderboards.
 ## Interactions
@@ -79,6 +80,7 @@ A user who moderates a leaderboard can lift a ban on a user banned from that lea
 | Rules | text
 | Players | int range | lower bound must not be less than one; upper bound must not be less than lower bound.
 | Leaderboard | leaderboard id
+
 A category belongs to one leaderboard.
 ## Interactions
 A user who moderates a leaderboard can create a category for that leaderboard by providing a name, a slug, a range representing the possible player counts, a leaderboard ID, and optionally some rules.
@@ -102,6 +104,7 @@ A user who moderates a leaderboard can delete a category belonging to that leade
 | Gametime | duration | can be null
 | Loadless Time | duration | can be null
 | Category | category id
+
 A run belongs to one category.
 ## Interactions
 A user can create a run by providing a date played, the length of the run in real time, a category, and optionally the length of the run in game time and/or realtime minus loads. A user must also provide a participation for their run (see below) and list any other users (by ID) involved in the run, who will be prompted to provide participations of their own. If there is already a run with the same or lower time with the same variables, runners, and category, then neither the run or the corresponding participation will be created. The number of runners listed, including the user who is submitting, must be within the players range specified by the category the run is being submitted it. If the category specified has any required variables, the corresponding run variables must be present.
@@ -118,12 +121,14 @@ An API client can retrieve a run's run variables by run ID.
 | VOD | url
 | Runner | user id
 | Run | run id
+
 Many users can participate in many runs.
 
 # Variable
 | Field | Type | Info |
 |--|--|--|
 | Name | string
+
 Many variables can be assigned to many categories.
 ## Interactions
 A user who moderates a leaderboard can create a variable and simultaneously assign the variable to one or more categories by providing a name, two or more variable values, a set of category IDs, and for each category: both a bool specifying whether or not the variable is obsoleting and a bool specifying whether or not the variable is required for the specific category. The categories specified must all belong to the same leaderboard. The user may specify a per-category default value for the variable. This value will be applied to every run in the category specified for said value. For any and all categories for which the variable was marked as required, a per-category default variable value must be specified. Any default variable values specified must also be present in the set of values specified. Note that default variable values are simply used for initial assignment and are not persisted in the database.
