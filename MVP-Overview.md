@@ -127,14 +127,27 @@ Many users can participate in many runs.
 # Variable
 | Field | Type | Info |
 |--|--|--|
-| Name | string
+| Name | string |
+| Slug | string |
+
+A variable's slug must be a sequence of lowercase letters separated by zero or one underscores.
 
 Many variables can be assigned to many categories.
 ## Interactions
-A user who moderates a leaderboard can create a variable and simultaneously assign the variable to one or more categories by providing a name, two or more variable values, a set of category IDs, and for each category: both a bool specifying whether or not the variable is obsoleting and a bool specifying whether or not the variable is required for the specific category. The categories specified must all belong to the same leaderboard. The user may specify a per-category default value for the variable. This value will be applied to every run in the category specified for said value. For any and all categories for which the variable was marked as required, a per-category default variable value must be specified. Any default variable values specified must also be present in the set of values specified. Note that default variable values are simply used for initial assignment and are not persisted in the database.
+A user who moderates a leaderboard can create a variable and simultaneously assign the variable to one or more categories by providing a name, a slug, two or more variable values, a set of category IDs, and for each category: both a bool specifying whether or not the variable is obsoleting and a bool specifying whether or not the variable is required for the specific category. The categories specified must all belong to the same leaderboard. The user may specify a per-category default value for the variable. This value will be applied to every run in the category specified for said value. For any and all categories for which the variable was marked as required, a per-category default variable value must be specified. Any default variable values specified must also be present in the set of values specified. Note that default variable values are simply used for initial assignment and are not persisted in the database.
+
+An API Client can get a variable's name and slug by providing an ID.
+
+A user who moderates a leaderboard can change a variable's name and/or slug by providing an ID and the new value(s) to use, provided the variable has been assigned to a category belonging to a leaderboard that said user moderates.
 
 A user who moderates a leaderboard can assign an existing variable to a set of categories by providing a set of category IDs, a variable ID, and for each category: both a bool specifying whether or not the variable is obsoleting and a bool specifying whether or not the variable is required for the specific category. The variable specified must be not assigned to any categories belonging to any leaderboards other than the leaderboard specified. The user may specify a per-category default value for the variable. This value will be applied to every run in the category specified for said value. For any and all categories for which the variable was marked as required, a per-category default variable value must be specified. Any default variable values specified must also be present in the set of values specified. Note that default variable values are simply used for initial assignment and are not persisted in the database.
 
 A user who moderates a leaderboard can unassign a variable from a category by specifying a variable ID and one or more category IDs corresponding to categories which the variable specified has been assigned to. Doing so will unassign variable values from every run in the specified category or categories. If the variable specified is no longer assigned to any categories as a result of this operation, the variable is deleted along with its variable values.
 
-A user who moderates a leaderboard can delete a variable by specifying a variable ID, provided the category or categories that the variable is assigned all to belong to said leaderboard. Doing so will delete the corresponding variable values and any run variables corresponding to the deleted variable values. This operation is equivalent to unassigning the variable from every category that it is currently assigned to.
+A user who moderates a leaderboard can delete a variable by specifying a variable ID, provided the category or categories that the variable is assigned to belong to said leaderboard. Doing so will delete the corresponding variable values and any run variables corresponding to the deleted variable values. This operation is equivalent to unassigning the variable from every category that it is currently assigned to.
+
+# Variable Value
+| Field | Type | Info |
+|--|--|--|
+| Name | string
+
