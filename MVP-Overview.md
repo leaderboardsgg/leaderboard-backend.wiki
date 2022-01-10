@@ -7,7 +7,8 @@ Note: Every model has an ID field that is an unsigned integer. No two models of 
 | Password | byte[] | salted and hashed password|
 | About | text |
 | Admin | bool |
- A user's name must be a sequence of one or more letters, each separated by zero or one of the following: an underscore, a hyphen, or an apostrophe.
+
+A user's name must be a sequence of one or more letters, each separated by zero or one of the following: an underscore, a hyphen, or an apostrophe.
 
 A user's name has a maximum length.
 ## Interactions
