@@ -1,4 +1,4 @@
-Note: Every model has an ID field that is an unsigned integer. No two models of the same type share an ID.
+Note: Every model has an ID field that is an unsigned integer unless specified. No two models of the same type share an ID.
 # User
 | Field | Type | Info |
 |-------|------|------|
