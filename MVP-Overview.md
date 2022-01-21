@@ -15,7 +15,7 @@ A user's name has a maximum length.
 ## Interactions
 An unauthenticated user can provide a name, email, password, and password confirmation in order to sign up for a user account. This creates a user record, provided that the input is valid.
 
-An API client can retrieve the name of a user, their about text, and their admin status by ID.
+An API client can retrieve the name of a user, their about text, and their admin status by ID or by name.
 
 An authenticated user can retrieve their own name, email, about text, and admin status.
 
@@ -39,17 +39,18 @@ A site admin can create a leaderboard by providing a name and a slug.
 
 A site admin can appoint a user as a moderator to a leaderboard by providing a leaderboard ID and a user ID.
 
+A site admin can unappoint a user as a moderator of a leaderboard by providing a leaderboard ID and a user ID.
+
 An API client can get a list or subset of all leaderboards.
 
 An API client can get a leaderboard's fields by providing a slug or an ID.
 
-An API client can get a list of all users who moderate a given leaderboard.
+An API client can get a list of all users who moderate a given leaderboard by providing an ID.
 
-An API client can get a list of all categories belonging to a specific leaderboard.
+An API client can get a list of all categories belonging to a specific leaderboard by providing an ID.
 
 A user who moderates a leaderboard can change the rules of that leaderboard by providing a leaderboard ID and a new set of rules.
 
-A site admin can remove a user as a moderator of a leaderboard by providing a leaderboard ID and a user ID.
 # Ban
 | Field | Type | Info |
 |-------|------|------|
