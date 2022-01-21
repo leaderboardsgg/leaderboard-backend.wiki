@@ -2,6 +2,7 @@ Note: Every model has an ID field that is an unsigned integer. No two models of 
 # User
 | Field | Type | Info |
 |-------|------|------|
+| UUID  | string | primary key |
 | Name  | string | unique
 | Email | email | unique
 | Password | byte[] | salted and hashed password|
