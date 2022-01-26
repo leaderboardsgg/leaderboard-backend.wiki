@@ -11,7 +11,10 @@ Note: Every model has an ID field that is an unsigned integer unless specified. 
 
 A user's name must be a sequence of one or more letters, each separated by zero or one of the following: an underscore, a hyphen, or an apostrophe.
 
-A user's name has a maximum length.
+A user's name has a minimum length of 2 and a maximum length of 25.
+
+A user's password has a minimum length of 8 and a maximum length of 60, with a mix of letters and numbers, case-insensitive.
+
 ## Interactions
 An unauthenticated user can provide a name, email, password, and password confirmation in order to sign up for a user account. This creates a user record, provided that the input is valid.
 
