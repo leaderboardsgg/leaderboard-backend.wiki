@@ -11,7 +11,7 @@ Note: Every model has an ID field that is an unsigned integer unless specified. 
 
 A user's name:
 - Must be between 2 and 25 characters, inclusive
-- Must be a sequence of one or more letters, each separated by zero or one of the following: an underscore, a hyphen, or an apostrophe
+- Must be a sequence of letters, each separated by zero or one of the following: an underscore, a hyphen, or an apostrophe
 - Will be saved with casing, but matched against existing DB entries without
 
 A user's password:
