@@ -66,24 +66,32 @@ A user who moderates a leaderboard can change the rules of that leaderboard by p
 |-------|------|------|
 | Reason| text |
 | Time | timestamp
-| BanningUser | user id
-| BannedUser | user id
-| Leaderboard | leaderboard id | can be null
+| BanningUserId | user id | nullable
+| BanningUserName | text | nullable
+| BannedUserId | user id | nullable
+| BannedUserName | text | nullable
+| Leaderboard | leaderboard id | nullable
 
 A leaderboard ID of null indicates a site-wide ban.
+
+The names of users are included in the table in the case of deletion of the user from the DB, for posterity. I.e. if `BanningUserId` becomes `null`, `BanningUserName` is used to maintain a record of the ban. If both ID and name columns are not null, the ID takes precedence when getting the user's current name.
+
 Many users can be banned from many leaderboards.
 ## Interactions
 A site admin can ban a user by providing a user ID and a reason. Doing so removes the banned user as a mod from any and all leaderboards they may moderate and rejects any and all runs that the banned user has participated in. Site admins can only give site-wide bans. Site admins cannot ban site admins.
 
 A user who moderates a leaderboard can ban a user from that leaderboard by providing a user ID, a leaderboard ID, and a reason. Doing so rejects any and all runs belonging to said leaderboard that the banned user has participated in. Moderators who are not admins cannot give site-wide bans. Moderators cannot ban moderators. Moderators cannot ban admins.
 
-An API client can get a list of all bans, optionally filtered by either leaderboard ID or user ID.
+An API client can get a list of all bans, optionally filtered by either leaderboard ID or user ID, or both.
 
 An API client can retrieve the details of a ban by providing an ID.
 
 A site admin can lift a site-wide ban by providing a ban ID, causing the ban to be removed.
 
 A user who moderates a leaderboard can lift a ban on a user banned from that leaderboard by providing a ban ID, causing the ban to be removed.
+
+A user who gets hard deleted from the DB will cause their related ID column to become `null`, and their name column to take their current name. This shouldn't happen often.
+
 # Category
 | Field | Type | Info |
 |-------|------|------|
