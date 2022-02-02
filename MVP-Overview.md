@@ -104,7 +104,7 @@ A user who gets hard deleted from the DB will cause their related ID column to b
 
 A category belongs to one leaderboard.
 ## Interactions
-A user who moderates a leaderboard can create a category for that leaderboard by providing a name, a slug, a range representing the possible player counts, a leaderboard ID, and optionally some rules.
+A user who moderates a leaderboard can create a category for that leaderboard by providing a name, a slug, a min and max player count, a leaderboard ID, and optionally some rules.
 
 An API client can get a category's fields by ID.
 
