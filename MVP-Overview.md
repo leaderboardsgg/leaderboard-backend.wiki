@@ -97,8 +97,9 @@ A user who gets hard deleted from the DB will cause their related ID column to b
 |-------|------|------|
 | Name | string
 | Slug | string
-| Rules | text
-| Players | int range | lower bound must not be less than one; upper bound must not be less than lower bound.
+| Rules | text | nullable
+| PlayersMin | int | lower bound must not be less than one
+| PlayersMax | int | upper bound must not be less than lower bound
 | Leaderboard | leaderboard id
 
 A category belongs to one leaderboard.
