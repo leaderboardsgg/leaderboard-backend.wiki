@@ -74,7 +74,7 @@ A user who moderates a leaderboard can change the rules of that leaderboard by p
 
 A leaderboard ID of null indicates a site-wide ban.
 
-The names of users are included in the table in the case of deletion of the user from the DB, for posterity. I.e. if `BanningUserId` becomes `null`, `BanningUserName` is used to maintain a record of the ban. If both ID and name columns are not null, the ID takes precedence when getting the user's current name.
+The names of users are included in the table in case the user is hard deleted from the DB, for posterity. I.e. if `BanningUserId` becomes `null`, `BanningUserName` is used to maintain the record of the ban. If both ID and name columns are _not_ `null`, the ID takes precedence when getting the user's current name.
 
 Many users can be banned from many leaderboards.
 ## Interactions
