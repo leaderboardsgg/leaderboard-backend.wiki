@@ -200,7 +200,7 @@ A user who moderates a leaderboard can delete a variable value by providing an I
 # Judgement
 | Field | Type | Info |
 |--|--|--|
-| Approved | bool
+| Approved | bool | nullable
 | Time | timestamp | generated on save
 | Note | text | nullable
 | Approver | GUID
@@ -208,12 +208,14 @@ A user who moderates a leaderboard can delete a variable value by providing an I
 
 A judgement belongs to both a User and a Run.
 
+If multiple judgements exist for the same run, the most recent one wins.
+
+A judgement's approval status can be `null`; it will mean that the moderator is only commenting on the submission.
+
 ## Interactions
 
 A user who moderates a leaderboard can create a judgment on a run by specifying a run ID, whether it's approved or not, and optionally a note detailing the reason behind the approval (or lack thereof).
 
 An API client can get a judgement's details by specifying an ID.
 
-A user who moderates a leaderboard can edit a judgment's result by providing an ID and the new value.
-
-A user who moderates a leaderboard can delete a judgment by providing an ID.
+A judgement cannot be edited once created, nor can they be deleted.
