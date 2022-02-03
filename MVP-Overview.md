@@ -36,20 +36,33 @@ An API client can retrieve all of a user's bans by user ID.
 A user can update their own about text.
 
 A user can delete their own account, and doing so will remove them from any leaderboards they moderate and delete all of their runs.
+
 ## Admins
 An admin is a user that has their Admin property set to true. A users's admin status can only be changed by the site owner.
+
+# Modship
+| Field | Type | Info |
+|-------|------|------|
+| UserId | Guid
+| LeaderboardId | long
+
+A modship determines if a user is a mod for a leaderboard.
+
+## Interactions
+
+A site admin can appoint a user as a moderator to a leaderboard by providing a leaderboard ID and a user ID.
+
+A site admin can unappoint a user as a moderator of a leaderboard by providing a leaderboard ID and a user ID.
+
 # Leaderboard
 | Field | Type | Info |
 |-------|------|------|
 | Name | string |
 | Slug | string | unique
 | Rules | text |
+
 ## Interactions
 A site admin can create a leaderboard by providing a name and a slug.
-
-A site admin can appoint a user as a moderator to a leaderboard by providing a leaderboard ID and a user ID.
-
-A site admin can unappoint a user as a moderator of a leaderboard by providing a leaderboard ID and a user ID.
 
 An API client can get a list or subset of all leaderboards.
 
