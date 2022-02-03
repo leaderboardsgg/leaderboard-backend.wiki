@@ -183,3 +183,24 @@ An API client can get a variable value's name by providing an ID.
 A user who moderates a leaderboard can edit a variable value's name by providing an ID and the new name.
 
 A user who moderates a leaderboard can delete a variable value by providing an ID, and optionally a different variable value ID belonging to the same variable that will be assigned to any runs that were assigned the first variable value specified, provided that the variable that the first variable value specified belongs to one or more categories belonging to a leaderboard that the user moderates. If the variable that the variable value specified belongs to is marked as required on one or more categories and simultaneously there are one or more runs that have been assigned the variable value specified, the user must provide an alternative variable value for those runs.
+
+# Judgement
+| Field | Type | Info |
+|--|--|--|
+| Approved | bool
+| Time | timestamp | generated on save
+| Note | text | nullable
+| Approver | GUID
+| RunId | long
+
+A judgement belongs to both a User and a Run.
+
+## Interactions
+
+A user who moderates a leaderboard can create a judgment on a run by specifying a run ID, whether it's approved or not, and optionally a note detailing the reason behind the approval (or lack thereof).
+
+An API client can get a judgement's details by specifying an ID.
+
+A user who moderates a leaderboard can edit a judgment's result by providing an ID and the new value.
+
+A user who moderates a leaderboard can delete a judgment by providing an ID.
