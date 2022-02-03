@@ -206,15 +206,15 @@ A user who moderates a leaderboard can delete a variable value by providing an I
 | Approver | GUID
 | RunId | long
 
-A judgement belongs to both a User and a Run.
+A Judgement belongs to both a User and a Run.
 
 If multiple judgements exist for the same run, the most recent one wins.
 
-A judgement's approval status can be `null`; it will mean that the moderator is only commenting on the submission.
+A judgement's approval can be `null`; this will mean that the moderator is only commenting on the submission.
 
 ## Interactions
 
-A user who moderates a leaderboard can create a judgment on a run by specifying a run ID, whether it's approved or not, and optionally a note detailing the reason behind the approval (or lack thereof).
+A user who moderates a leaderboard can create a judgment on a run by specifying a run ID, its approval, and optionally a note detailing the reason behind the approval (or lack thereof).
 
 An API client can get a judgement's details by specifying an ID.
 
