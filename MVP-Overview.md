@@ -59,7 +59,6 @@ The site owner can appoint a site admin by specifying a user ID and leaving the 
 | Slug | string | unique
 | Rules | text |
 
-## Interactions
 A site admin can create a leaderboard by providing a name and a slug.
 
 An API client can get a list or subset of all leaderboards.
