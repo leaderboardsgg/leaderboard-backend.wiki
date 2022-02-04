@@ -35,9 +35,6 @@ A user can update their own about text.
 
 A user can delete their own account, and doing so will remove them from any leaderboards they moderate and delete all of their participations.
 
-## Admins
-An admin is a user that has their Admin property set to true. A users's admin status can only be changed by the site owner.
-
 # Modship
 | Field | Type | Info |
 |-------|------|------|
@@ -127,11 +124,13 @@ A user who moderates a leaderboard can delete a category belonging to that leade
 | Submitted | timestamp
 | Category | category id
 
-A run belongs to one category.
+Many runs belong to one category.
+
+A run has a status that can be either PENDING, APPROVED, or REJECTED. A run's status is determined by the most recent judgement of said run that has its approved field set to TRUE, indicating APPROVED, or FALSE, indicating REJECTED. If no such judgement exists, the run's status is PENDING.
 
 A user can create a run by providing a date played, the length of the run in real time, a category, and optionally the length of the run in game time and/or realtime minus loads. A user must also provide a participation for their run (see below) and list any other users (by ID) involved in the run, who will be prompted to provide participations of their own. If there is already a run with the same or lower time with the same variables, runners, and category, then neither the run or the corresponding participation will be created. The number of runners listed, including the user who is submitting, must be within the players range specified by the category the run is being submitted it. If the category specified has any required variables, the corresponding run variables must be present.
 
-An API client can retrieve a run by ID.
+An API client can retrieve a run's fields and status by ID.
 
 An API client can retrieve a run's participations by run ID.
 
