@@ -126,9 +126,9 @@ A user who moderates a leaderboard can delete a category belonging to that leade
 
 Many runs belong to one category.
 
-A run has a status that can be either PENDING, APPROVED, or REJECTED. A run's status is determined by the most recent judgement of said run that has its approved field set to TRUE, indicating APPROVED, or FALSE, indicating REJECTED. If no such judgement exists, the run's status is PENDING.
+A run has a status that can be either CREATED, SUBMITTED, APPROVED, or REJECTED. A run with one or more empty participations is CREATED. Otherwise, a run's status is determined by the most recent judgement of said run that has its approved field set to TRUE, indicating APPROVED, or FALSE, indicating REJECTED. If no such judgement exists, the run's status is PENDING.
 
-A user can create a run by providing a date played, the length of the run in real time, a category, and optionally the length of the run in game time and/or realtime minus loads. A user must also provide a participation for their run (see below) and list any other users (by ID) involved in the run, who will be prompted to provide participations of their own. If there is already a run with the same or lower time with the same variables, runners, and category, then neither the run or the corresponding participation will be created. The number of runners listed, including the user who is submitting, must be within the players range specified by the category the run is being submitted it. If the category specified has any required variables, the corresponding run variables must be present.
+A user can create a run by providing a date played, a category, a participation for their run (see below), a list of run variables, a list of run metrics, and a list of any other users (by ID) involved in the run, who will be prompted to provide participations of their own. If there is already a run with the same metrics, variables, runners, and category, then neither the run nor the corresponding participation will be created. The number of runners listed, including the user who is submitting, must be within the players range specified by the category the run is being submitted it. If the category specified has any required variables, the corresponding run variables must be present. If the category has any required metrics, corresponding run metrics must be present. Two or more run variables cannot belong to the same variable. Two or more run metrics cannot belong to the same metric. Any and all run variables specified must belong to a variable that is assigned to the category specified. Any and all run metrics specified must belong to a metric that is assigned to the category specified. If there is already a run with the same variables, runners, and category, then the run being submitted must rank higher than the existing run in at least one metric, as specified by the sort direction of the run metric's metric's category as specified.
 
 An API client can retrieve a run's fields and status by ID.
 
@@ -139,12 +139,18 @@ An API client can retrieve a run's run variables by run ID.
 # Participation
 | Field | Type | Info |
 |--|--|--|
-| Comment | text
-| VOD | url
+| Comment | text | nullable
+| VOD | url | nullable
 | Runner | user id
 | Run | run id
 
 Many users can participate in many runs.
+
+Participations can only be created as part of a run submission. When a run with more than one runner is initially submitted, a participation with Comment and VOD set to null, referred to as an empty participation, is created for every runner except the submitter, who is required to provide a valid participation at the time of submission.
+
+A user can edit an edit an empty participation that belongs to them by specifying a comment and a VOD URL.
+
+An API client can get a participation's fields by ID.
 
 # Variable
 | Field | Type | Info |
@@ -152,7 +158,7 @@ Many users can participate in many runs.
 | Name | string |
 | Slug | string |
 
-A variable's slug must be a sequence of lowercase letters separated by zero or one underscores.
+A variable's slug must be a sequence of 2 to lowercase letters separated by zero or one underscores.
 
 Many variables can be assigned to many categories.
 
@@ -194,6 +200,6 @@ A user who moderates a leaderboard can delete a variable value by providing an I
 
 Many users judge many runs.
 
-A user who moderates a leaderboard can judge a run belonging to a category belonging to that leaderboard. They must specify a run id, and a note. They may specify a bool denoting whether the run is approved (TRUE) or rejected (FALSE).
+A user who moderates a leaderboard can judge a run belonging to a category belonging to that leaderboard. They must specify a run id, and a note. They may specify a bool denoting whether the run is approved (TRUE) or rejected (FALSE). A moderator cannot judge a run in the CREATED status. A moderator cannot provide an empty note if Approved is set to FALSE or NULL.
 
-An API client can get a judgement's details by specifying an ID.
+An API client can get a judgement's fields by specifying an ID.
