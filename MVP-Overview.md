@@ -121,9 +121,11 @@ A user who moderates a leaderboard can delete a category belonging to that leade
 # Run
 | Field | Type | Info |
 |--|--|--|
-| Played | date
+| ID | GUID | Primary key
+| Played | datetime
 | Submitted | timestamp
-| Category | category id
+| Status | string | One of `"CREATED"`, `"SUBMITTED"`, `"APPROVED"`, or `"REJECTED"`
+| CategoryID | long | Foreign key to Categories
 
 Many runs belong to one category.
 
