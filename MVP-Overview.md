@@ -9,8 +9,9 @@ All deletions mentioned in this doc is a soft delete unless stated otherwise.
 | UUID  | string | primary key |
 | Name  | string | unique
 | Email | email | unique
-| Password | byte[] | salted and hashed password|
-| About | text |
+| Password | byte[] | salted and hashed password |
+| About | text | nullable |
+| Admin | boolean |
 
 A user's name:
 - Must be between 2 and 25 characters, inclusive
