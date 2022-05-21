@@ -11,7 +11,7 @@ We assume you're in `LeaderboardBackend`, relative to project root.
 ## Adding A Model
 
 1. Create the model in `Models/Entities/`
-    * Please follow the style guide (TBC; will be linked here)
+    * Please follow the [style guide](../Style-Guide)
 1. Add a DbSet of the model in `Models/Entities/ApplicationContext.cs`
     * Add any default values, if needed, in `OnModelCreating`
 1. Create a new migration with the `ef` CLI tool:
@@ -32,13 +32,13 @@ We assume you're in `LeaderboardBackend`, relative to project root.
 ## Adding A Controller
 
 1. Create the controller in `Controllers/`
-    * Please follow the style guide (TBC; will be linked here)
+    * Please follow the [style guide](../Style-Guide)
 
 ## Adding A Service
 
 1. Create an interface for the service in `Services/`
 1. Create its implementation in `Services/Impl/`
-    * As always, please follow the style guide (TBC; will be linked here)
+    * As always, please follow the [style guide](../Style-Guide)
 1. Add the service to `Program.cs`:
     ```cs
 	// Program.cs
