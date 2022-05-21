@@ -32,13 +32,13 @@ We assume you're in `LeaderboardBackend`, relative to project root.
 ## Adding A Controller
 
 1. Create the controller in `Controllers/`
-    * Please follow the [style guide](../Style-Guide)
+    * Please follow the [style guide](Style-Guide)
 
 ## Adding A Service
 
 1. Create an interface for the service in `Services/`
 1. Create its implementation in `Services/Impl/`
-    * As always, please follow the [style guide](../Style-Guide)
+    * As always, please follow the [style guide](Style-Guide)
 1. Add the service to `Program.cs`:
     ```cs
 	// Program.cs
