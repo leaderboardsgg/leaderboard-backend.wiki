@@ -14,6 +14,7 @@
 * Line lengths are NOT limited; just use your best judgement
 * Property attributes MUST be on their own line
 * `var` MUST NOT be used; use `new()` instead
+* Early returns SHOULD be preferred
 * All other C# style conventions apply (e.g. opening braces in a new line)
 
 ## Controllers
