@@ -1,3 +1,5 @@
+This describes the steps you need for adding (and editing) classes in the project.
+
 ## Todos
 
 * Add stuff for tests
