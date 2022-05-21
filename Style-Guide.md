@@ -19,7 +19,7 @@
 
 ## Controllers
 
-* Class name MUST be `<ModelNameInPlural>Controller`
+* Class name MUST be `<EntityNameInPlural>Controller`
     * E.g.: JudgementsController
 * These attributes MUST be added:
     * `[Route("api/[controller]")]`
@@ -176,8 +176,8 @@
 
 ### Migrations
 
-* If creating a new model, name the migration `Create<ModelNameInPlural>`
-* If updating a model, name the migration `<ModelNameInPlural>_<Summary>`
+* If creating a new model, name the migration `Create<EntityNameInPlural>`
+* If updating a model, name the migration `<EntityNameInPlural>_<Summary>`
 * Examples:
     ```bash
     # Creating
