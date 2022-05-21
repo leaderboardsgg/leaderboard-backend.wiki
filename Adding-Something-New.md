@@ -11,7 +11,7 @@ We assume you're in `LeaderboardBackend`, relative to project root.
 ## Adding A Model
 
 1. Create the model in `Models/Entities/`
-    * Please follow the [style guide](../Style-Guide)
+    * Please follow the [style guide](./Style-Guide)
 1. Add a DbSet of the model in `Models/Entities/ApplicationContext.cs`
     * Add any default values, if needed, in `OnModelCreating`
 1. Create a new migration with the `ef` CLI tool:
