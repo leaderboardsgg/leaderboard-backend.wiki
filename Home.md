@@ -1,4 +1,4 @@
-Welcome to the leaderboard-backend-poc wiki!
+Welcome to the wiki for the Leaderboards.gg backend!
 
 - [Adding Something New](Adding-Something-New) details how to add and edit new files to the project
 - [Authorisation](Authorisation) describes our authorisation strategy
