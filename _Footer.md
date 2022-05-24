@@ -1,0 +1,1 @@
+Thanks for considering contributing to LB.GG :relieved: 
