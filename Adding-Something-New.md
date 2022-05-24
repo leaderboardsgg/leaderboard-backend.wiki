@@ -6,10 +6,6 @@ Always remember to run `dotnet format --exclude Migrations style` and `dotnet fo
 
 * Add stuff for tests
 
-## Prereqs
-
-We assume you're in `LeaderboardBackend`, relative to project root. Also, remember 
-
 ## Adding A Model
 
 1. Create the model in `Models/Entities/`
