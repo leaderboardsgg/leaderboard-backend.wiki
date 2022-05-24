@@ -1,4 +1,4 @@
-These should all be covered by our style rules in `.editorconfig`. To use them, run these in a terminal, relative to project root:
+These should all be covered by our style rules in `.editorconfig`. To use them, run these in a terminal, relative to solution root:
 ```bash
 # Solution-wide
 dotnet format style
