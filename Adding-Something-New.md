@@ -1,6 +1,6 @@
 This describes the steps you need for adding (and editing) classes in the main project (`LeaderboardBackend`).
 
-Always remember to run `dotnet format style` and `dotnet format whitespace` in repo root before pushing commits. Alternatively, refer to our [style guide](Style-Guide).
+Always remember to run `dotnet format style` and `dotnet format whitespace` in solution root before pushing commits. Alternatively, refer to our [style guide](Style-Guide).
 
 From here on, we assume you're in the main project.
 
