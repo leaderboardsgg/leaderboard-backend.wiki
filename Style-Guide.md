@@ -1,3 +1,14 @@
+These should all be covered by our style rules in `.editorconfig`. To use them, run these in a terminal, relative to project root:
+```bash
+# Solution-wide
+dotnet format style
+dotnet format whitespace
+
+# Project-specific
+dotnet format LeaderboardBackend style
+dotnet format LeaderboardBackend whitespace
+```
+
 ## General
 
 * All fields and methods MUST be PascalCase (static and non-static, public and private)
