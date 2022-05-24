@@ -1,10 +1,12 @@
-This describes the steps you need for adding (and editing) classes in the project. We assume you're in `LeaderboardBackend/`, relative to project root.
+This describes the steps you need for adding (and editing) classes in the main project (`LeaderboardBackend`).
 
-Always remember to run `dotnet format --exclude Migrations style` and `dotnet format --exclude Migrations whitespace` before pushing commits. Alternatively, refer to our [style guide](Style-Guide).
+Always remember to run `dotnet format style` and `dotnet format whitespace` in repo root before pushing commits. Alternatively, refer to our [style guide](Style-Guide).
+
+From here on, we assume you're in the main project.
 
 ## Todos
 
-* Add stuff for tests
+* Add a page for tests
 
 ## Adding A Model
 
