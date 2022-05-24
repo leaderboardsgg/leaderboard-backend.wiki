@@ -1,4 +1,6 @@
-This describes the steps you need for adding (and editing) classes in the project.
+This describes the steps you need for adding (and editing) classes in the project. We assume you're in `LeaderboardBackend/`, relative to project root.
+
+Always remember to run `dotnet format --exclude Migrations style` and `dotnet format --exclude Migrations whitespace` before pushing commits. Alternatively, refer to our [style guide](Style-Guide).
 
 ## Todos
 
@@ -6,12 +8,11 @@ This describes the steps you need for adding (and editing) classes in the projec
 
 ## Prereqs
 
-We assume you're in `LeaderboardBackend`, relative to project root.
+We assume you're in `LeaderboardBackend`, relative to project root. Also, remember 
 
 ## Adding A Model
 
 1. Create the model in `Models/Entities/`
-    * Please follow the [style guide](Style-Guide)
 1. Add a DbSet of the model in `Models/Entities/ApplicationContext.cs`
     * Add any default values, if needed, in `OnModelCreating`
 1. Create a new migration with the `ef` CLI tool:
@@ -32,13 +33,11 @@ We assume you're in `LeaderboardBackend`, relative to project root.
 ## Adding A Controller
 
 1. Create the controller in `Controllers/`
-    * Please follow the [style guide](Style-Guide)
 
 ## Adding A Service
 
 1. Create an interface for the service in `Services/`
 1. Create its implementation in `Services/Impl/`
-    * As always, please follow the [style guide](Style-Guide)
 1. Add the service to `Program.cs`:
     ```cs
 	// Program.cs
