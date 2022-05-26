@@ -10,3 +10,4 @@ Welcome to the wiki for the Leaderboards.gg backend! This should contain all the
 - [Repo Overview](Repo-Overview) gives a high-level detail of our repo
 - [Authorisation](Authorisation) details our authorisation strategy
 - [MVP Overview](MVP-Overview) is our MVP spec for the backend
+- [[WIP] Why Did We...]([WIP]-Why-Did-We...) aims to be an FAQ for idiosyncrasies 
