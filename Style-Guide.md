@@ -28,6 +28,7 @@ dotnet format LeaderboardBackend whitespace
 * `var` MUST NOT be used; use `new()` instead
 * Early returns SHOULD be preferred
 * All other C# style conventions MUST be used (e.g. opening braces in a new line)
+* Entities mentioned in comments MUST be in lowercase (e.g. "user ID", not "User ID")
 
 ## Controllers
 
@@ -53,6 +54,8 @@ dotnet format LeaderboardBackend whitespace
 	    > If a route produces something not covered in its relevant `[ApiConventionMethod]`, individual `[ProducesResponseType]`s must be listed.
 	1. Authorisation policy or `[AllowAnonymous]`
 	1. (Required) API route method (e.g. `[HttpGet]`)
+* For actions that return a list, it SHOULD 404 if both the parent entity couldn't be found and if the list is empty
+    * A message MUST be provided with the 404 to provide clarity
 * Doc comments SHOULD be provided for fields
     * `<summary>`, `<param>` (if any), and `<response>` MUST be added if so
     * `<remarks>` MAY be added too
@@ -60,10 +63,10 @@ dotnet format LeaderboardBackend whitespace
     ```cs
     // LeaderboardBackend/Controllers/UsersController.cs
 
-    /// <summary>Gets a User by ID.</summary>
-    /// <param name="id">The User's ID. It must be a GUID.</param>
-    /// <response code="200">The User with the provided ID.</response>
-    /// <response code="404">If no User is found with the provided ID.</response>
+    /// <summary>Gets a user by ID.</summary>
+    /// <param name="id">The user's ID. It must be a GUID.</param>
+    /// <response code="200">The user with the provided ID.</response>
+    /// <response code="404">If no user is found with the provided ID.</response>
     [ApiConventionMethod(typeof(Conventions),
     						nameof(Conventions.Get))]
     [AllowAnonymous]
