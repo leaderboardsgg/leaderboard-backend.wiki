@@ -1,3 +1,7 @@
+As this project is still in its infancy, this style guide will be changing frequently. This will also mean that your PRs may have a lot of continuous suggestions, as we are still trying to figure out what we really want the codebase to look like. Thanks for your understanding :)
+
+-------
+
 These should all be covered by our style rules in `.editorconfig`. To use them, run these in a terminal, relative to solution root:
 ```bash
 # Solution-wide
