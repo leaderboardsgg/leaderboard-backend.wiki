@@ -17,3 +17,7 @@ public record ExamplePositional(string First) {}
 ```
 
 The thing that sucks is that `<param>` only has the single `name` param. Nothing else. So no go there.
+
+## Using [NodaTime](https://www.npgsql.org/efcore/mapping/nodatime.html)
+
+I originally wanted to stick with .NET's builtin DateTime type. But NPGSQL for .NET 6 doesn't like that. Found this out when running tests for Bans and I got [this similar error](https://stackoverflow.com/questions/69961449/net6-and-datetime-problem-cannot-write-datetime-with-kind-utc-to-postgresql-ty). And the solution provided in that SO post really didn't sit well with me. Hence, NodaTime. That fixes datetime DB operations while not resorting to forcing legacy behaviour.
