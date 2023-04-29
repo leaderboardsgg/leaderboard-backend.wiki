@@ -46,13 +46,14 @@ dotnet format LeaderboardBackend whitespace
 
 ### Controller Actions
 
-* Actions MUST be named as so:
+* Actions SHOULD be named as so:
     | Prefix | HTTP Method | Example |
 	| --- | --- | --- |
 	| Get | GET | GetRun |
 	| Create | POST | CreateRun |
 	| Update | PUT/PATCH | UpdateRun |
 	| Delete | DELETE | DeleteRun |
+* Actions SHOULD return [ViewModels](#ViewModels) instead of [Entities](#Entities)
 * Attributes MUST be added in this order, as needed:
     1. (Required) `[ApiConventionMethod]` with the appropriate method, OR each `[ProducesResponseType]`
 	    > If a route produces something not covered in its relevant `[ApiConventionMethod]`, individual `[ProducesResponseType]`s must be listed.
@@ -126,33 +127,44 @@ dotnet format LeaderboardBackend whitespace
 ## ViewModels
 
 * ViewModels are response objects to controller actions
-* Controllers SHOULD only respond with ViewModels, and NOT Entities
-* ViewModels MUST be public records with public fields
-* ViewModels MUST have a constructor that takes its corresponding entity as an argument
+* ViewModels MUST be public records with public, required properties
+* ViewModels MUST have a public `MapFrom(TDomainEntity entity)` method
 * Example:
     ```cs
-	// LeaderboardBackend/ViewModels/Judgements.cs
+	// LeaderboardBackend/ViewModels/LeaderboardViewModel.cs
 
-	/// <summary>A decision by a mod on a run submission. See Models/Entities/Judgement.cs.</summary>
-	public record JudgementViewModel
+	/// <summary>
+	///     Represents a collection of `Category` entities.
+	/// </summary>
+	public record LeaderboardViewModel
 	{
-		/// <summary>The newly-made judgement's ID.</summary>
-		public long Id { get; set; }
-
-		// ...
+		/// <summary>
+		///     The unique identifier of the `Leaderboard`.<br/>
+		///     Generated on creation.
+		/// </summary>
+		public required long Id { get; set; }
 
 		/// <summary>
-		///   When the judgement was made. Follows <a href="https://www.ietf.org/rfc/rfc3339.txt">RFC 3339</a>.
+		///     The display name of the `Leaderboard` to create.
 		/// </summary>
-		/// <example>2022-01-01T12:34:56Z / 2022-01-01T12:34:56+01:00</example>
-		public string CreatedAt { get; set; }
+		/// <example>Foo Bar</example>
+		public required string Name { get; init; }
 
 		// ...
 
-		public JudgementViewModel(Judgement judgement)
+		public static LeaderboardViewModel MapFrom(Leaderboard leaderboard)
 		{
-			Id = judgement.Id;
-			CreatedAt = judgement.CreatedAt.ToLongDateString();
+			IList<CategoryViewModel>? categories = leaderboard.Categories?
+				.Select(CategoryViewModel.MapFrom)
+				.ToList();
+			return new LeaderboardViewModel
+			{
+				Id = leaderboard.Id,
+				Name = leaderboard.Name,
+				Slug = leaderboard.Slug,
+				Rules = leaderboard.Rules,
+				Categories = categories ?? Array.Empty<CategoryViewModel>(),
+			};
 		}
 	}
 	```
