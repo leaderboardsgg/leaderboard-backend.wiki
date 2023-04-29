@@ -2,13 +2,15 @@ As this project is still in its infancy, this style guide will be changing frequ
 
 -------
 
-These should all be covered by our style rules in `.editorconfig`. To use them, run these in a terminal, relative to solution root:
+These should all be covered by our rules in `.editorconfig` as well as [CSharpier](https://csharpier.com). To use them, run a build if you're on Visual Studio, or run these in a terminal, relative to solution root:
 ```bash
 # Solution-wide
+dotnet csharpier .
 dotnet format style
 dotnet format whitespace
 
 # Project-specific
+dotnet csharpier LeaderboardBackend
 dotnet format LeaderboardBackend style
 dotnet format LeaderboardBackend whitespace
 ```
