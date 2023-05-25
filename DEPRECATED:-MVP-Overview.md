@@ -1,7 +1,7 @@
+# This is deprecated. A new document will be made.
+
 Note: Every model has an ID field that is an unsigned integer unless specified. No two models of the same type share an ID.
 All deletions mentioned in this doc is a soft delete unless stated otherwise.
-
-[Link to the DB design](https://lucid.app/lucidchart/b2eeb6e7-b1e5-4e10-bfbb-84e968db0fa0/view)
 
 # User
 | Field | Type | Info |
