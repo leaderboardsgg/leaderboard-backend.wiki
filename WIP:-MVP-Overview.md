@@ -8,11 +8,10 @@ erDiagram
         string Slug
         text Info
     }
-    Category ||--|{ Scored Run : contains
+    Category ||--|{ "Scored Run" : contains
     Category {
         string Name
-        string Name
-        string Name
-        string Name
+        string Slug
+        text Info
     }
 ```
