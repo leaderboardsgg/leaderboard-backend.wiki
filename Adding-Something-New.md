@@ -15,10 +15,16 @@ From here on, we assume you're in the main project.
     * Add any default values, if needed, in `OnModelCreating`
 1. Create a new migration with the `ef` CLI tool:
     ```bash
-    dotnet ef migrations add -c ApplicationContext Create<ModelName>
+    dotnet ef migrations add Create<ModelName> -p LeaderboardBackend
     ```
     * This creates a file in `Migrations`
-    * You can migrate locally with `dotnet ef database update -c ApplicationContext`
+    * You can then migrate (locally) with `dotnet ef database update -p LeaderboardBackend`
+
+To revert your changes:
+```bash
+$ dotnet ef database update <LastMigrationName> -p LeaderboardBackend && \
+  dotnet ef migrations remove <YourMigrationName> -p LeaderboardBackend
+```
 
 ## Editing A Model
 
